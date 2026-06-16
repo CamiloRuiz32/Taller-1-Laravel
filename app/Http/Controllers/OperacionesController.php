@@ -8,20 +8,168 @@ class OperacionesController extends Controller
 {
 
 
-
-    public function sumar($num1, $num2)
+//Sumar
+    public function frm_sumar()
     {
 
-        $resultado = $num1 + $num2;
+        return view('frm_sumar');
 
-        return "El resultado de la suma es: " . $resultado;
     }
 
-    public function restar($num1, $num2)
-    {
+  public function sumar(Request $request)
+{
+    $numero1 = $request->numero1;
+    $numero2 = $request->numero2;
 
-        $resultado = $num1 - $num2;
+    $resultado = $numero1 + $numero2;
 
-        return "El resultado de la resta es: " . $resultado;
+    return $resultado;
+}
+ //Restar
+public function frm_restar()
+{
+    return view('frm_restar');
+}
+
+public function restar(Request $request)
+{
+    $numero1 = $request->numero1;
+    $numero2 = $request->numero2;
+
+    $resultado = $numero1 - $numero2;
+
+    return  $resultado;
+}
+//Cuadratica
+public function frm_cuadratica()
+{
+    return view('frm_cuadratica');
+}
+
+public function cuadratica(Request $request)
+{
+    $a = $request->a;
+    $b = $request->b;
+    $c = $request->c;
+
+    $discriminante = ($b * $b) - (4 * $a * $c);
+
+    if ($discriminante < 0) {
+        return "La ecuación no tiene soluciones reales";
+    }
+
+    $x1 = (-$b + sqrt($discriminante)) / (2 * $a);
+    $x2 = (-$b - sqrt($discriminante)) / (2 * $a);
+
+    return "X1 = " . $x1 . " , X2 = " . $x2;
+}
+ //Area de un triangulo
+ public function frm_triangulo()
+{
+    return view('frm_triangulo');
+}
+
+public function triangulo(Request $request)
+{
+    $base = $request->base;
+    $altura = $request->altura;
+
+    $resultado = ($base * $altura) / 2;
+
+    return $resultado;
+}
+//Ara de un circulo
+public function frm_circulo()
+{
+    return view('frm_circulo');
+}
+
+public function circulo(Request $request)
+{
+    $radio = $request->radio;
+
+    $resultado = pi() * ($radio * $radio);
+
+    return $resultado;
+}
+//factorial
+public function frm_factorial()
+{
+    return view('frm_factorial');
+}
+
+public function factorial(Request $request)
+{
+    $numero = $request->numero;
+
+    $factorial = 1;
+
+    for ($i = 1; $i <= $numero; $i++) {
+        $factorial = $factorial * $i;
+    }
+
+    return "El factorial de " . $numero . " es: " . $factorial;
+}
+//Numero Primo
+public function frm_primo()
+{
+    return view('frm_primo');
+}
+
+public function primo(Request $request)
+{
+    $numero = $request->numero;
+
+    $esPrimo = true;
+
+    if ($numero <= 1) {
+        $esPrimo = false;
+    } else {
+        for ($i = 2; $i < $numero; $i++) {
+            if ($numero % $i == 0) {
+                $esPrimo = false;
+                break;
+            }
+        }
+    }
+
+    if ($esPrimo) {
+        return "El número $numero es primo";
+    } else {
+        return "El número $numero no es primo";
     }
 }
+//Si son dos amigos 
+public function frm_amigos()
+{
+    return view('frm_amigos');
+}
+
+public function amigos(Request $request)
+{
+    $numero1 = $request->numero1;
+    $numero2 = $request->numero2;
+
+    $suma1 = 0;
+    $suma2 = 0;
+
+    for ($i = 1; $i < $numero1; $i++) {
+        if ($numero1 % $i == 0) {
+            $suma1 += $i;
+        }
+    }
+
+    for ($i = 1; $i < $numero2; $i++) {
+        if ($numero2 % $i == 0) {
+            $suma2 += $i;
+        }
+    }
+
+    if ($suma1 == $numero2 && $suma2 == $numero1) {
+        return "Los números son amigos";
+    } else {
+        return "Los números no son amigos";
+    }
+}
+
+} 
