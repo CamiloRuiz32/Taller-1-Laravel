@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class add extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'num1',
+        'num2',
+        'resul'
+    ];
 }
